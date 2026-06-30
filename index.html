@@ -1,0 +1,524 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tienda Coquette 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e8,#fff0f7,#ffe4f2);
+color:#c75c8c;
+}
+
+/* MENÚ LATERAL */
+
+.menu-lateral{
+position:fixed;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+display:flex;
+flex-direction:column;
+gap:15px;
+z-index:1000;
+}
+
+.menu-lateral button{
+width:90px;
+height:90px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff69b4;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.menu-lateral button:hover{
+transform:scale(1.08);
+}
+
+/* CARRITO */
+
+#btnCarrito{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:#ff69b4;
+color:white;
+font-size:30px;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+z-index:1000;
+}
+
+#contador{
+position:absolute;
+top:-5px;
+right:-5px;
+background:red;
+color:white;
+width:25px;
+height:25px;
+border-radius:50%;
+font-size:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+#carrito{
+display:none;
+position:fixed;
+right:20px;
+bottom:100px;
+width:320px;
+max-height:400px;
+overflow:auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+z-index:1000;
+}
+
+/* SECCIONES */
+
+.seccion{
+display:none;
+padding:30px;
+min-height:100vh;
+}
+
+.activa{
+display:block;
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* PORTADA */
+
+.portada{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:80vh;
+text-align:center;
+}
+
+.portada h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.botonesInicio{
+margin-top:30px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.botonesInicio button{
+background:#ff9ecf;
+color:white;
+border:none;
+padding:15px 30px;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.info{
+display:none;
+background:#fff0f7;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+.btn{
+background:#ff9ecf;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:15px;
+margin-top:10px;
+cursor:pointer;
+}
+
+form{
+background:white;
+max-width:700px;
+margin:auto;
+padding:25px;
+border-radius:20px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:2px solid #ffd1e6;
+border-radius:12px;
+}
+
+.enviar{
+background:#ff69b4;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+border-radius:12px;
+font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu-lateral">
+
+<button onclick="mostrar('inicio')">
+🏠<br>Inicio
+</button>
+
+</div>
+
+<button id="btnCarrito" onclick="toggleCarrito()">
+🛒
+<span id="contador">0</span>
+</button>
+
+<div id="carrito">
+<h2>🛒 Carrito</h2>
+<ul id="listaCarrito"></ul>
+</div>
+
+<section id="inicio" class="seccion activa">
+
+<div class="portada">
+
+<h1>🎀 Tienda Coquette 🎀</h1>
+
+<p>
+Moda con estilo dulce y elegante 💖
+</p>
+
+<div class="botonesInicio">
+
+<button onclick="mostrar('galeria')">
+👗 Ver Catálogo
+</button>
+
+<button onclick="mostrar('pedido')">
+💌 Hacer Pedido
+</button>
+
+<button onclick="mostrar('calculadora')">
+🧮 Calculadora
+</button>
+
+</div>
+
+</div>
+
+</section>
+  <!-- CALCULADORA -->
+
+<section id="calculadora" class="seccion">
+
+<h1 style="
+text-align:center;
+margin-bottom:25px;
+font-size:45px;">
+
+🧮 Calculadora Coquette 💖
+
+</h1>
+
+<form>
+
+<label>Primer número:</label>
+
+<input
+type="number"
+id="n1"
+placeholder="Escribe un número">
+
+<label>Segundo número:</label>
+
+<input
+type="number"
+id="n2"
+placeholder="Escribe otro número">
+
+<button
+type="button"
+class="btn"
+onclick="sumar()">
+
+➕ Sumar
+
+</button>
+
+<button
+type="button"
+class="btn"
+onclick="restar()">
+
+➖ Restar
+
+</button>
+
+<button
+type="button"
+class="btn"
+onclick="multiplicar()">
+
+✖ Multiplicar
+
+</button>
+
+<button
+type="button"
+class="btn"
+onclick="dividir()">
+
+➗ Dividir
+
+</button>
+
+<h2
+id="resultadoCalc"
+style="
+text-align:center;
+margin-top:25px;
+color:#ff69b4;">
+
+Resultado: 0
+
+</h2>
+
+</form>
+
+</section>
+
+
+<script>
+
+let contador=0;
+
+/* CAMBIAR SECCIONES */
+
+function mostrar(id){
+
+document.querySelectorAll('.seccion')
+.forEach(sec=>{
+
+sec.classList.remove('activa');
+
+});
+
+document.getElementById(id)
+.classList.add('activa');
+
+}
+
+/* MOSTRAR INFO */
+
+function info(id){
+
+let caja=
+document.getElementById(id);
+
+if(caja.style.display==="block"){
+
+caja.style.display="none";
+
+}else{
+
+caja.style.display="block";
+
+}
+
+}
+
+/* AGREGAR AL CARRITO */
+
+function agregar(nombre){
+
+let lista=
+document.getElementById("listaCarrito");
+
+let item=
+document.createElement("li");
+
+item.textContent=
+"🛍️ "+nombre;
+
+item.style.marginBottom="10px";
+
+lista.appendChild(item);
+
+contador++;
+
+document.getElementById("contador")
+innerText=contador;
+
+}
+  /* ABRIR Y CERRAR CARRITO */
+
+function toggleCarrito(){
+
+let carrito =
+document.getElementById("carrito");
+
+if(carrito.style.display==="block"){
+
+carrito.style.display="none";
+
+}else{
+
+carrito.style.display="block";
+
+}
+
+}
+
+/* ENVIAR PEDIDO */
+
+function enviar(e){
+
+e.preventDefault();
+
+document.getElementById("respuesta").innerHTML=
+
+`
+
+<br>
+
+<h3 style="color:#ff69b4;">
+🎀 Pedido enviado correctamente 💖
+</h3>
+
+<p>
+Gracias por comprar en Tienda Coquette ✨
+</p>
+
+`;
+
+}
+
+
+/* CALCULADORA */
+
+function sumar(){
+
+let a =
+parseFloat(document.getElementById("n1").value)||0;
+
+let b =
+parseFloat(document.getElementById("n2").value)||0;
+
+document.getElementById("resultadoCalc")
+.innerHTML="Resultado: "+(a+b);
+
+}
+
+function restar(){
+
+let a =
+parseFloat(document.getElementById("n1").value)||0;
+
+let b =
+parseFloat(document.getElementById("n2").value)||0;
+
+document.getElementById("resultadoCalc")
+.innerHTML="Resultado: "+(a-b);
+
+}
+
+function multiplicar(){
+
+let a =
+parseFloat(document.getElementById("n1").value)||0;
+
+let b =
+parseFloat(document.getElementById("n2").value)||0;
+
+document.getElementById("resultadoCalc")
+.innerHTML="Resultado: "+(a*b);
+
+}
+
+function dividir(){
+
+let a =
+parseFloat(document.getElementById("n1").value)||0;
+
+let b =
+parseFloat(document.getElementById("n2").value)||0;
+
+if(b===0){
+
+document.getElementById("resultadoCalc")
+.innerHTML="❌ No se puede dividir entre 0";
+
+}else{
+
+document.getElementById("resultadoCalc")
+.innerHTML="Resultado: "+(a/b);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
